@@ -1,0 +1,39 @@
+services:
+  python-service:
+    build: ./python-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - OPENAI_REALTIME_MODEL=${OPENAI_REALTIME_MODEL:-gpt-realtime}
+      - AUDIO_FORMAT=${AUDIO_FORMAT:-pcm16}
+      - SAMPLE_RATE=${SAMPLE_RATE:-24000}
+      - DB_PATH=/data/transcripts.db
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+    volumes:
+      - db-data:/data
+
+  transcript-api:
+    build: ./transcript-api
+    ports:
+      - "3001:3001"
+    environment:
+      - DB_PATH=/data/transcripts.db
+      - PORT=3001
+    volumes:
+      - db-data:/data
+    depends_on:
+      - python-service
+
+  transcript-ui:
+    build:
+      context: ./transcript-ui
+      args:
+        VITE_API_URL: http://localhost:3001
+    ports:
+      - "5173:80"
+    depends_on:
+      - transcript-api
+
+volumes:
+  db-data:

@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Runtime data (SQLite transcript store)
+data/*.db
+*.db
+
+# Env / secrets
+.env
+.env.local
+.env.*.local
+
+# Logs & OS cruft
+*.log
+npm-debug.log*
+.DS_Store

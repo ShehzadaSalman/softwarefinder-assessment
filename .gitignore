@@ -1,0 +1,4 @@
+# Secrets — never commit real env files; keep the template.
+.env
+*.env.local
+!.env.example
